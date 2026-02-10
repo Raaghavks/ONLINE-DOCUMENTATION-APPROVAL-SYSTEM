@@ -1,0 +1,67 @@
+:root {
+    --primary-color: #4f46e5;
+    --submitter-color: #0ea5e9; 
+    --reviewer-color: #8b5cf6;
+    --bg-light: #f8fafc;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: #1e293b;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.auth-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 20px;
+}
+
+.role-card {
+    background: white; border-radius: 16px; padding: 3rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    cursor: pointer; transition: transform 0.3s ease;
+    height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 2px solid transparent;
+}
+.role-card:hover { transform: translateY(-5px); }
+.role-card.submitter:hover { border-color: var(--submitter-color); }
+.role-card.reviewer:hover { border-color: var(--reviewer-color); }
+
+.role-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+.submitter .role-icon { color: var(--submitter-color); }
+.reviewer .role-icon { color: var(--reviewer-color); }
+
+#dashboardApp { display: none; height: 100vh; flex-direction: column; }
+.main-layout { flex: 1; display: flex; overflow: hidden; }
+.sidebar { width: 300px; background: white; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; }
+.content-area { flex: 1; padding: 2rem; overflow-y: auto; background: #f1f5f9; }
+
+.doc-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.status-badge { font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; text-transform: uppercase; }
+.status-pending { background: #fef3c7; color: #b45309; }
+.status-approved { background: #d1fae5; color: #065f46; }
+.status-rejected { background: #fee2e2; color: #991b1b; }
+
+/* New Rejection UI */
+.rejection-info {
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+.pdf-canvas-container { width: 100%; overflow: auto; background: #525659; border-radius: 4px; display: flex; justify-content: center; padding: 20px; max-height: 60vh; }
+#the-canvas { box-shadow: 0 4px 8px rgba(0,0,0,0.3); max-width: 100%; }
+
+.audit-item { border-left: 3px solid #6366f1; background: #f8fafc; padding: 10px; margin-bottom: 10px; font-size: 0.85rem; }
+.audit-item.rejected { border-color: #ef4444; }
+.audit-item.approved { border-color: #10b981; }
+
+.hidden { display: none !important; }
